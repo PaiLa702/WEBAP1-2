@@ -12,39 +12,9 @@
     $("#summary").click(function () {
         let name = $("#name").val();
         let email = $("#email").val();
-        let className = $("#class").val();
-        let language = $("input[name='language']:checked").val();
-        let newsletter = $("#newsletter").prop("checked") ? "yes" : "no";
-        let remarks = $("#remarks").val();
-
-        $("#output").empty();   // empty the list first
-
-        $("#output").append($("<li>").text("Name: " + name));
-        $("#output").append($("<li>").text("E-mail: " + email));
-        $("#output").append($("<li>").text("Class: " + className));
-        $("#output").append($("<li>").text("Language: " + language));
-        $("#output").append($("<li>").text("Newsletter: " + newsletter));
-        $("#output").append($("<li>").text("Remarks: " + remarks));
+        
     });
-
-    // 2. Enable/disable the summary button depending on the name field
-    $("#name").on("input", function () {
-        let isEmpty = $(this).val().trim() === "";
-        $("#summary").prop("disabled", isEmpty);
-    });
-
-    // 3. Reset: clear everything
-    $("#reset").click(function () {
-        $("#name").val("");
-        $("#email").val("");
-        $("#class").val("");                          // back to "– please select –"
-        $("input[name='language'][value='EN']").prop("checked", true);
-        $("#newsletter").prop("checked", false);
-        $("#remarks").val("");
-        $("#output").empty();
-        $("#summary").prop("disabled", true);
-    });
-});
+}
     </script>
 </head>
 <body>
