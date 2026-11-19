@@ -1,19 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Exercise 1.4</title>
     <link rel="stylesheet" href="../../../assets/exercise.css">
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
-        $(document).ready(function()
-        {
-            // TODO: #calc: read #a, #b and #op, convert the values to numbers and display the result in #result
+    $(document).ready(function () {
 
-            // TODO: error messages for invalid input and division by zero
-        });
-    </script>
+        function calculate() {
+            
+            let firstText = $("#a").val();
+            let secondText = $("#b").val();
+            let op = $("#op").val();
+
+           
+            
+            if (firstText === "" || secondText === "" ||
+                isNaN(firstText) || isNaN(secondText)) {
+                $("#result").text("Invalid input").addClass("error");
+                return;
+            }
+
+           
+            let firstNumber = parseFloat(firstText);
+            let secondNumber = parseFloat(secondText);
+            let result;
+
+            
+            if (op === "+") {
+                result = firstNumber + secondNumber;
+            } else if (op === "-") {
+                result = firstNumber - secondNumber;
+            } else if (op === "*") {
+                result = firstNumber * secondNumber;
+            } else if (op === "/") {
+                // Step 3: division by zero
+                if (secondNumber === 0) {
+                    $("#result").text("Cannot divide by zero.").addClass("error");
+                    return;
+                }
+                result = firstNumber / secondNumber;
+            }
+
+            $("#result").text(result);
+        }
+
+        
+        $("#calc").click(calculate);
+    });
+</script>
 </head>
+
 <body>
     <h2>Exercise 1.4 – Calculator</h2>
     <p>
@@ -29,4 +68,5 @@
         <span id="result" class="result"></span>
     </p>
 </body>
+
 </html>
