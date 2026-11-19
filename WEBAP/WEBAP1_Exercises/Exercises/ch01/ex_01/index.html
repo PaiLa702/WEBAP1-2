@@ -7,12 +7,36 @@
     <link rel="stylesheet" href="../../../assets/exercise.css">
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
+<<<<<<< HEAD
         $(document).ready(function () {
             // TODO: bind a click event to every button (b1 … b8)
             $("#b1").click(function () {
                 $(this).css("background-colour", "yellow");
             });
         });
+=======
+        function highlight(selector)
+        {
+            $(selector).css("background-color", "yellow");
+        }
+
+        function reset()
+        {
+            $("*").css("background-color", "transparent");
+        }
+        $(document).ready(function()
+        {
+            $("#b1").click(function() {reset(); highlight("p"); });
+            $("#b2").click(function() { reset(); highlight("#left"); });
+            $("#b3").click(function() { reset(); highlight("#left p"); });
+            $("#b4").click(function() { reset(); highlight(".special"); });
+            $("#b5").click(function() { reset(); highlight("p.special"); });
+            $("#b6").click(function() { reset(); highlight("div#right p.special"); });
+            $("#b7").click(function() { reset(); highlight("#page p"); });
+            $("#b8").click(function() { reset(); highlight("#page > p"); });
+            $("#reset").click(function() { reset(); });
+
+>>>>>>> a01b72acc99737d2562b7b75692785b3088eb410
             // TODO: highlight the selected elements with css("background-color", "yellow")
 
             // TODO: #reset removes all backgrounds
