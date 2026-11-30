@@ -1,1 +1,6 @@
 TODO: Why can't the LPEM website be loaded?
+The LPEM website cannot be loaded because of the Same-Origin Policy of the browser.
+An AJAX request may only load pages from the same origin (same protocol, domain and port) as index.html.
+lighthouse.html and trillium.html are on our own server, so they work.
+https://www.lpem.lu is on another domain, so it is a cross-origin request. The LPEM server does not allow it
+(it sends no "Access-Control-Allow-Origin" CORS header), so the browser blocks the response for security reasons.

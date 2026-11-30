@@ -11,15 +11,42 @@
     </style>
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
-        $(document).ready(function()
+    $(document).ready(function()
+    {
+        // Animate #bar to (number of open answers × 25%)
+        function updateBar()
         {
-            // TODO: click on a .question: slideToggle() the answer, toggle the class open
-
-            // TODO: #showAll / #hideAll
-
-            // TODO: animate the width of #bar
+            var open = $(".question.open").length;
+            $("#bar").stop().animate({ width: (open * 25) + "%" }, 400);
+        }
+ 
+        // 1. Click on a question: show/hide its answer, toggle class "open"
+        $(".question").on("click", function()
+        {
+ 
+            $(this).toggleClass("open");
+            $(this).next().slideToggle();
+            updateBar();
         });
-    </script>
+ 
+        // 2. Show all / Hide all
+        $("#showAll").on("click", function()
+        {
+            $(".answer").slideDown();
+            $(".question").addClass("open");
+            updateBar();
+        });
+ 
+        $("#hideAll").on("click", function()
+        {
+            $(".answer").slideUp();
+            $(".question").removeClass("open");
+            updateBar();
+        });
+ 
+        updateBar();   // bar starts at 0%
+    });
+</script>
 </head>
 <body>
     <h2>Exercise 1.8 – FAQ with animations</h2>

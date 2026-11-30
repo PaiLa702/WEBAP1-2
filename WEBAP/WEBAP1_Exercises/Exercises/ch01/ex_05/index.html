@@ -1,22 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Exercise 1.5</title>
     <link rel="stylesheet" href="../../../assets/exercise.css">
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script>
-        $(document).ready(function () {
+        $(document).ready(function(){
+            function SummaryButton() {
+                if ($("#name").val()) {
+                    $("#summary").prop("disabled", false);
+                } else {
+                    $("#summary").prop("disabled", true);
+                }
+            }
+            SummaryButton();
+            $("#name").on("input", SummaryButton);
 
-    // 1. Show summary: display all values in #output
-    $("#summary").click(function () {
-        let name = $("#name").val();
-        let email = $("#email").val();
-        
-    });
-}
+            $("#summary").click(function(){
+                const name = $("#name").val();
+                const email = $("#email").val();
+                const classVal = $("#class").val();
+                const language = $("input[name='language']:checked").val();
+                const newsletter = $("#newsletter").is(":checked") ? "Yes" : "No";
+                const remarks = $("#remarks").val();
+                const summary = `
+                    <li>Name: ${name}</li>
+                    <li>E-mail: ${email}</li>
+                    <li>Class: ${classVal}</li>
+                    <li>Preferred language: ${language}</li>
+                    <li>Newsletter: ${newsletter}</li>
+                    <li>Remarks: ${remarks}</li>
+                `;
+                $("#output").text(summary);
+            });
+        });
     </script>
 </head>
+
 <body>
     <h2>Exercise 1.5 – Registration</h2>
     <form id="registration">
@@ -47,4 +69,5 @@
     </form>
     <ul id="output"></ul>
 </body>
+
 </html>

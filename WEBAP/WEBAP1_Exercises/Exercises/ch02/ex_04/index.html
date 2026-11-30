@@ -8,8 +8,16 @@
     <script>
         $(document).ready(function()
         {
+            $("#load").click(function() {
+            $.get("cars.txt", function(data){
+                let brands = data.split(";");
+                for (let i = 0; i < brands.length; i++) {
+                    $("#brands").append("<option>" + brands[i] + "</option>");
+                }
+            });
             // TODO: #load: load cars.txt, split the text at ';' and add one <option> per brand
         });
+    });
     </script>
 </head>
 <body>
@@ -17,3 +25,4 @@
     <button id="load">Load brands</button>
 </body>
 </html>
+ 

@@ -9,7 +9,13 @@
         $(document).ready(function()
         {
             // TODO: #load: read the file name with val() and load <name>.txt into #output
-        });
+                    $("#load").click(function()
+            {
+                var fileName = $("#file").val().trim();
+                    $("#output").load(fileName + ".txt");
+                });
+            });
+             console.log(data);
     </script>
 </head>
 <body>
@@ -18,3 +24,4 @@
     <div id="output"></div>
 </body>
 </html>
+ 
